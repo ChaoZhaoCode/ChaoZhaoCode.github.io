@@ -3179,3 +3179,41 @@ figure.highlight, figure.highlight:hover { border: 1px solid var(--warm-rule); b
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Quiet botanical paper and author catalog */
+.leaf-veil{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;opacity:.62}
+.leaf-veil .paper-leaf{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:calc(var(--s)*.47);display:block;transform:rotate(var(--r));transform-origin:0 50%;border-radius:2% 88% 3% 87%;background:linear-gradient(155deg,rgba(124,148,111,.15),rgba(181,180,130,.075));border:1px solid rgba(114,139,100,.12)}
+.leaf-veil .paper-leaf:nth-child(3n){background:linear-gradient(155deg,rgba(179,159,115,.15),rgba(188,177,139,.045));border-color:rgba(168,149,110,.12)}
+.leaf-veil .paper-leaf i{position:absolute;left:3%;top:48%;height:1px;width:96%;background:rgba(103,136,97,.12);transform:rotate(2deg)}
+.leaf-veil .paper-leaf i::before,.leaf-veil .paper-leaf i::after{content:'';position:absolute;width:32%;height:1px;background:rgba(103,136,97,.11);left:37%;transform-origin:left center;transform:rotate(-29deg)}
+.leaf-veil .paper-leaf i::after{transform:rotate(29deg)}
+body .main,body .footer,body .writer{position:relative;z-index:1}
+.catalog-root{padding:44px 50px!important;box-sizing:border-box}
+.catalog-root .catalog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--warm-rule,#ded9cc);margin-bottom:4px}
+.catalog-root .catalog-heading h1{font-family:var(--warm-serif,serif);font-size:21px;font-weight:600;margin:0;line-height:1.5;color:var(--warm-title,#30382f)}
+.catalog-heading a,.catalog-more,.catalog-meta a,.catalog-edit,.catalog-tags a{color:var(--warm-accent,#456858);font-size:13px;text-decoration:none;border-bottom:none}
+.catalog-entry{padding:28px 0;border-bottom:1px solid var(--warm-rule,#ded9cc);margin:0;text-align:left;opacity:1!important;visibility:visible!important}
+.catalog-entry:last-child{border-bottom:0;padding-bottom:4px}
+.catalog-entry .catalog-title{font-family:var(--warm-serif,serif);font-size:25px;font-weight:500;line-height:1.45;margin:0 0 9px;text-align:left}
+.catalog-title a{color:var(--warm-title,#30382f);border:none;text-decoration:none}
+.catalog-title a:hover{color:var(--warm-accent,#456858)}
+.catalog-meta{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:13px;color:var(--warm-muted,#777971);margin:0 0 15px}
+.catalog-summary{font-size:15px;line-height:1.95;margin:0 0 13px;color:var(--text-color,#30382f);overflow-wrap:anywhere}
+.catalog-year{font-family:var(--warm-serif,serif);margin:26px 0 8px;font-size:23px;font-weight:500;color:var(--warm-title,#30382f)}
+.catalog-archive-row{display:flex;gap:22px;padding:13px 0;border-bottom:1px solid var(--warm-rule,#ded9cc)}
+.catalog-archive-row time{font-size:13px;color:var(--warm-muted,#777971);min-width:44px}
+.catalog-archive-row a{border:0;color:var(--warm-title,#30382f)}
+.catalog-tags{display:flex;gap:10px;flex-wrap:wrap;padding:20px 0}
+.catalog-tags a{padding:5px 12px;border:1px solid var(--warm-rule,#ded9cc);border-radius:5px;color:var(--warm-accent,#456858);line-height:1.7}
+.site-nav .menu-item-write a{color:var(--warm-accent,#456858)!important;border:1px solid rgba(100,134,113,.22);border-radius:5px;margin-top:8px;padding:8px 13px!important;display:block!important;font-weight:500;visibility:visible!important;opacity:1!important;background:rgba(107,142,114,.07)}
+.site-nav .menu-item-write a:hover{background:rgba(107,142,114,.13)}
+.catalog-edit{display:inline-block;margin-top:10px}
+.standalone-page .main-inner{padding:42px 50px!important;box-sizing:border-box}
+.standalone-page .post-block,.standalone-page .post-header,.standalone-page .post-body{opacity:1!important;visibility:visible!important}
+.standalone-page .post-header{text-align:left;margin:0 0 32px}
+.standalone-page .post-title{text-align:left;font-family:var(--warm-serif,serif);font-size:29px;margin:0 0 12px}
+.standalone-page .post-body{font-size:16px;line-height:1.95;overflow-wrap:anywhere}
+.standalone-page .post-body img{max-width:100%;height:auto}
+.standalone-page .post-body pre{overflow:auto}
+@media (prefers-color-scheme:dark){.leaf-veil{opacity:.28}}
+@media(max-width:767px){.catalog-root,.standalone-page .main-inner{padding:25px 23px!important}.catalog-entry .catalog-title{font-size:22px}.leaf-veil{opacity:.3}.standalone-page .site-nav{display:block!important}.standalone-page .main-menu{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.standalone-page .menu-item a{padding:6px!important}.standalone-page .site-nav .menu-item-write a{margin-top:0}}
