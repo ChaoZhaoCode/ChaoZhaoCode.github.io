@@ -89,3 +89,54 @@ document.addEventListener('DOMContentLoaded', () => {
   NexT.boot.refresh();
   NexT.boot.motion();
 });
+
+
+// Warm reading theme: build an excerpt index without editing any article.
+(function () {
+  function enhanceReadingIndex() {
+    const index = document.querySelector('.main-inner.index');
+    if (!index || index.classList.contains('reading-index') || location.hash) return;
+    const posts = Array.from(index.querySelectorAll('.post-block'));
+    if (!posts.length || posts.some(post => !post.querySelector('.post-title-link') || !post.querySelector('.post-body'))) return;
+
+    const heading = document.createElement('div');
+    heading.className = 'reading-index-heading';
+    const title = document.createElement('h2');
+    title.textContent = '最新文章';
+    const archive = document.createElement('a');
+    archive.href = document.querySelector('.menu-item-archives a')?.href || '/archives/';
+    archive.textContent = '全部归档 →';
+    heading.append(title, archive);
+    index.prepend(heading);
+
+    posts.forEach(post => {
+      const article = post.querySelector('.post-content') || post;
+      const link = post.querySelector('.post-title-link');
+      const body = post.querySelector('.post-body');
+      const paragraphs = Array.from(body.querySelectorAll('p'))
+        .map(p => p.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      const source = paragraphs.slice(0, 2).join(' ') || body.textContent.replace(/\s+/g, ' ').trim();
+      const chars = Array.from(source);
+      const summary = document.createElement('p');
+      summary.className = 'reading-summary';
+      summary.textContent = chars.slice(0, 155).join('') + (chars.length > 155 ? '…' : '');
+      if (source) article.insertBefore(summary, body);
+      const more = document.createElement('a');
+      more.href = link.href;
+      more.className = 'reading-more';
+      more.textContent = '阅读全文 →';
+      more.setAttribute('aria-label', '阅读全文：' + link.textContent.trim());
+      article.insertBefore(more, body);
+    });
+    index.classList.add('reading-index');
+    if (typeof NexT !== 'undefined') {
+      requestAnimationFrame(() => NexT.utils.updateFooterPosition());
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enhanceReadingIndex, { once: true });
+  } else {
+    enhanceReadingIndex();
+  }
+  document.addEventListener('pjax:success', enhanceReadingIndex);
+})();
