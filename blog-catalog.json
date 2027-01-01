@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "posts": [
+    {
+      "id": "legacy-1",
+      "title": "我的文章标题",
+      "path": "/2026/03/05/2026-3-5%20%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/",
+      "date": "2026-03-05",
+      "summary": "今天是3月5日。在像无头苍蝇一样漫无目的的捣鼓了一天的openclaw之后，终于让openclaw给我做了一个个人的blog！ 这是一个纪念吧。",
+      "tags": [
+        "随笔"
+      ],
+      "category": "",
+      "source": null,
+      "updatedAt": null
+    },
+    {
+      "id": "legacy-2",
+      "title": "你好，世界",
+      "path": "/2026/03/05/%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C/",
+      "date": "2026-03-05",
+      "summary": "欢迎来到「超的碎碎念」！ 其实想写博客很久了，但总是各种原因拖延。今天终于动手搭建了这个小角落。",
+      "tags": [
+        "开始",
+        "随笔"
+      ],
+      "category": "",
+      "source": null,
+      "updatedAt": null
+    },
+    {
+      "id": "legacy-3",
+      "title": "Hello World",
+      "path": "/2026/03/05/hello-world/",
+      "date": "2026-03-05",
+      "summary": "Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer in troub…",
+      "tags": [],
+      "category": "",
+      "source": null,
+      "updatedAt": null
+    }
+  ]
+}
