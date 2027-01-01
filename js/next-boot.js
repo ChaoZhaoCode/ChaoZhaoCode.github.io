@@ -140,3 +140,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   document.addEventListener('pjax:success', enhanceReadingIndex);
 })();
+
+;(()=>{if(document.querySelector('script[src="/blog-catalog.js"]'))return;const s=document.createElement('script');s.src='/blog-catalog.js';s.defer=true;document.head.appendChild(s)})();
